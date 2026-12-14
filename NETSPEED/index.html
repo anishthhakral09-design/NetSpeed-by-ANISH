@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d1c">
+  <title>NetSpeed - Internet Speed Test</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <div class="background-glow glow-one"></div>
+  <div class="background-glow glow-two"></div>
+  <div class="background-glow glow-three"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon">N</div>
+        <h1>Net<span>Speed</span></h1>
+      </div>
+      <p class="subtitle">Check your internet connection</p>
+    </header>
+
+    <section class="unit-section">
+      <label for="speedUnitSelect">Speed Unit</label>
+      <select id="speedUnitSelect">
+        <option value="MB/s" selected>MB/s</option>
+        <option value="Mbps">Mbps</option>
+        <option value="KB/s">KB/s</option>
+        <option value="GB/s">GB/s</option>
+        <option value="Gbps">Gbps</option>
+      </select>
+    </section>
+
+    <section class="speed-section">
+      <div class="speed-circle" id="speedCircle">
+        <svg class="speed-arc" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="rgbGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#00d9ff"/>
+              <stop offset="25%" stop-color="#00ff9d"/>
+              <stop offset="50%" stop-color="#9b5cff"/>
+              <stop offset="75%" stop-color="#ff4fd8"/>
+              <stop offset="100%" stop-color="#ffb347"/>
+            </linearGradient>
+          </defs>
+          <circle class="arc-track" cx="110" cy="110" r="98"/>
+          <circle class="arc-progress" id="speedArc" cx="110" cy="110" r="98"/>
+        </svg>
+
+        <div class="wifi-loader" id="wifiLoader">
+          <svg class="wifi-svg" viewBox="0 0 120 100" aria-hidden="true">
+            <path class="wifi-line line-4" d="M12 35 Q60 -12 108 35"/>
+            <path class="wifi-line line-3" d="M25 49 Q60 16 95 49"/>
+            <path class="wifi-line line-2" d="M38 64 Q60 43 82 64"/>
+            <path class="wifi-line line-1" d="M51 78 Q60 69 69 78"/>
+          </svg>
+        </div>
+        <div class="wifi-dot" id="wifiDot"></div>
+
+        <div class="speed-number" id="speedNumber">
+          <span id="mainSpeed">0</span><span class="decimal-dot">.</span><span id="decimalSpeed">00</span>
+        </div>
+        <p id="speedUnit">MB/s</p>
+        <span class="download-label">DOWNLOAD SPEED</span>
+      </div>
+    </section>
+
+    <section class="results-grid">
+      <article class="result-card download-card">
+        <div class="result-heading">
+          <span class="result-icon download-icon">↓</span>
+          <span>Download</span>
+        </div>
+        <div class="result-value">
+          <strong id="downloadSpeed">--</strong>
+          <span id="downloadUnit">MB/s</span>
+        </div>
+      </article>
+
+      <article class="result-card upload-card">
+        <div class="result-heading">
+          <span class="result-icon upload-icon">↑</span>
+          <span>Upload</span>
+        </div>
+        <div class="result-value">
+          <strong id="uploadSpeed">--</strong>
+          <span id="uploadUnit">MB/s</span>
+        </div>
+      </article>
+
+      <article class="result-card ping-card">
+        <div class="result-heading">
+          <span class="result-icon ping-icon">◷</span>
+          <span>Ping</span>
+        </div>
+        <div class="result-value">
+          <strong id="ping">--</strong>
+          <span>ms</span>
+        </div>
+      </article>
+    </section>
+
+    <button class="start-button" id="startButton" type="button">
+      <span class="button-text">START SPEED TEST</span>
+      <span class="button-arrow">→</span>
+    </button>
+
+    <div class="status-indicator" id="statusIndicator">
+      <span class="status-dot"></span>
+      <span id="status">Ready to test your connection</span>
+    </div>
+
+    <footer class="footer">Powered by Cloudflare speed test servers</footer>
+  </main>
+</body>
+</html>
